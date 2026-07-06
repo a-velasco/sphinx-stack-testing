@@ -12,19 +12,21 @@ These are the default extensions bundled into `canonical_sphinx`.
 
 ### Furo theme
 
-<!-- N/A? -->
+(*N/A?*)
 
 ### MyST parser
 
-<!--TODO: Typography verification page from Ulwazi?-->
+(*Use [Typography verification page](https://documentation.ubuntu.com/ulwazi/content/typography-verification/) from Ulwazi?*)
 
 ### linkify-it-py
 
-<!-- N/A? -->
+(*N/A?*)
 
 ## `notfound.extension`
 
-<!-- N/A? https://sphinx-notfound-page.readthedocs.io/en/latest/how-it-works.html -->
+(*N/A?*)
+
+<!-- https://sphinx-notfound-page.readthedocs.io/en/latest/how-it-works.html -->
 
 ## `sphinx_design`
 
@@ -170,11 +172,11 @@ Article info directive to display a block of information about an article:
 
 ## `sphinx_rerediraffe`
 
-<!-- N/A? -->
+(*Not applicable at the moment. Could publish this on RTD and add a redirect to `redirects.txt`*)
 
 ## `sphinx_reredirects`
 
-<!-- N/A? -->
+(*Not applicable at the moment. Could publish this on RTD and add a redirect to `redirects.txt`*)
 
 ## `sphinx_tabs.tabs`
 
@@ -209,11 +211,11 @@ This card is inside a tab
 
 ## `sphinxcontrib.jquery`
 
-<!-- N/A? -->
+(*N/A?*)
 
 ## `sphinxext.opengraph`
 
-<!-- N/A? -->
+(*N/A?*)
 
 ## `sphinx_config_options`
 
@@ -234,8 +236,9 @@ Config options can also be cross-referenced: {config:option}`cache.enabled`.
 
 ## `sphinx_contributor_listing`
 
-<!-- TODO: Added to conf.py and footer looks correct but contributors not displayed
-https://github.com/canonical/sphinx-contributor-listing -->
+(*Troubleshooting: Configured conf.py and footer, but contributors are not displayed*)
+
+<!-- https://github.com/canonical/sphinx-contributor-listing -->
 
 ## `sphinx_filtered_toctree`
 
@@ -306,15 +309,13 @@ After the button, the rest of the text will go back to taking up the full horizo
 
 ## `sphinxcontrib.cairosvgconverter`
 
-<!-- N/A? -->
+(*N/A?*)
 
 ## `sphinx_last_updated_by_git`
 
 Check footer of the page for text that says "Last updated on" and a date.
 
 ## `sphinx.ext.intersphinx`
-
-<!-- Requires modifying conf.py to add intersphinx dependency -->
 
 Below is a link to the intersphinx guide in the official Sphinx Stack docs:
 
@@ -324,4 +325,4 @@ It should go to `https://documentation.ubuntu.com/sphinx-stack/latest/how-to/opt
 
 ## `sphinx_sitemap`
 
-<!-- N/A? -->
+(*N/A?*)
