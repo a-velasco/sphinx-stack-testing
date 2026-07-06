@@ -77,7 +77,6 @@ html_context = {
     "repo_default_branch": "main",
     # Docs location in the repo; used in links for viewing the source files
     "repo_folder": "/docs/",
-    "github_folder": "/docs/",
     # TODO: To enable or disable the Previous / Next buttons at the bottom of pages
     # Valid options: none, prev, next, both
     # "sequential_nav": "",
@@ -245,6 +244,9 @@ exclude_patterns = [
     "doc-cheat-sheet*",
     ".venv*",
 ]
+
+# Excludes files from toctree
+toc_filter_exclude = ["exclude", "hidden"]
 
 # Adds custom CSS files, located remotely or in 'html_static_path'.
 # html_css_files = [

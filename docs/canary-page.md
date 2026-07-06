@@ -239,10 +239,7 @@ https://github.com/canonical/sphinx-contributor-listing -->
 
 ## `sphinx_filtered_toctree`
 
-<!-- Requires adding new page for hiding, and toc_filter_exclude in conf.py
-
-https://github.com/canonical/sphinx-filtered-toctree
---->
+{ref}`hidden-page` is below this page, but excluded from the toctree.
 
 ## `sphinx_llm.txt`
 

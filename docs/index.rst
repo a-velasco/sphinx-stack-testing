@@ -42,8 +42,9 @@ Governance and policies
     release-notes/index
     contribute/index
 
-.. toctree::
+.. filtered-toctree::
     :hidden:
     :maxdepth: 1
 
-    canary-page
+    Canary page <canary-page>
+    Hidden page <:hidden:hidden-page>
