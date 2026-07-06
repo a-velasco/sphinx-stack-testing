@@ -11,6 +11,9 @@ This page contains basic example structures from every MyST and rST extension th
 These are the default extensions bundled into `canonical_sphinx`.
 
 ### Furo theme
+
+<!-- N/A? -->
+
 ### MyST parser
 
 <!--TODO: Typography verification page from Ulwazi?-->
@@ -231,7 +234,7 @@ Config options can also be cross-referenced: {config:option}`cache.enabled`.
 
 ## `sphinx_contributor_listing`
 
-<!-- Requires changes to conf.py to render contributors.
+<!-- TODO: Added to conf.py and footer looks correct but contributors not displayed
 https://github.com/canonical/sphinx-contributor-listing -->
 
 ## `sphinx_filtered_toctree`
