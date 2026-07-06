@@ -316,6 +316,12 @@ Check footer of the page for text that says "Last updated on" and a date.
 
 <!-- Requires modifying conf.py to add intersphinx dependency -->
 
+Below is a link to the intersphinx guide in the official Sphinx Stack docs:
+
+{ref}`sphinx-stack-docs:how-to-link-docs-intersphinx`
+
+It should go to `https://documentation.ubuntu.com/sphinx-stack/latest/how-to/optional-customisation/external-referencing-intersphinx/`
+
 ## `sphinx_sitemap`
 
 <!-- N/A? -->

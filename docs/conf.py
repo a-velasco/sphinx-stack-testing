@@ -290,8 +290,8 @@ rst_prolog = """
     :class: vale-ignore
 """
 
-# Configuration for Intersphinx projects
-#
-# intersphinx_mapping = {
-#     "snap": ("https://snapcraft.io/docs/", None),
-# }
+#Configuration for Intersphinx projects
+
+intersphinx_mapping = {
+    "sphinx-stack-docs": ("https://documentation.ubuntu.com/sphinx-stack/latest/", None),
+}
