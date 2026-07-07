@@ -14,6 +14,3 @@ Branches with the prefix **`scenario/`** will be simulations of documentation pr
 * `scenario/custom-requirements`
 * `scenario/java`
 * `scenario/custom-build`
-
-
-
