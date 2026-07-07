@@ -47,4 +47,4 @@ Governance and policies
     :maxdepth: 1
 
     Canary page <canary-page>
-    Hidden page <:hidden:hidden-page>
+    Hidden page <:exclude:hidden-page>

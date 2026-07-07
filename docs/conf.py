@@ -140,7 +140,7 @@ sitemap_excludes = [
 ################################
 
 # html_static_path = ["_static"]
-# templates_path = ["_templates"]
+templates_path = ["_templates"]
 
 #############
 # Redirects #
@@ -157,6 +157,8 @@ rediraffe_redirects = "redirects.txt"
 # Strips '/index.html' from destination URLs when building with 'dirhtml'
 rediraffe_dir_only = True
 
+# Redirects via the sphinx_reredirects extension:
+redirects = {"test-reredirects": "../canary-page"}
 
 ############################
 # sphinx-llm configuration #
@@ -246,7 +248,7 @@ exclude_patterns = [
 ]
 
 # Excludes files from toctree
-toc_filter_exclude = ["exclude", "hidden"]
+toc_filter_exclude = ["exclude"]
 
 # Adds custom CSS files, located remotely or in 'html_static_path'.
 # html_css_files = [
