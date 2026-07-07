@@ -72,7 +72,7 @@ html_context = {
     # documentation source files and creating GitHub issues are added at the bottom of
     # each page.
     # TODO: Change to your documentation GitHub repository URL or leave empty.
-    "github_url": "github.com/avgomes/sphinx-stack-testing",
+    "github_url": "",
     # Docs branch in the repo; used in links for viewing the source files
     "repo_default_branch": "main",
     # Docs location in the repo; used in links for viewing the source files
@@ -81,7 +81,7 @@ html_context = {
     # Valid options: none, prev, next, both
     # "sequential_nav": "",
     # TODO: To enable listing contributors on individual pages, set to True
-    "display_contributors": True,
+    "display_contributors": False,
     # Required for feedback button
     "github_issues": "enabled",
     # Passes the top-level 'author' value to the theme
@@ -245,9 +245,6 @@ exclude_patterns = [
     ".venv*",
 ]
 
-# Excludes files from toctree
-toc_filter_exclude = ["exclude", "hidden"]
-
 # Adds custom CSS files, located remotely or in 'html_static_path'.
 # html_css_files = [
 #     "https://assets.ubuntu.com/v1/d86746ef-cookie_banner.css",
@@ -290,8 +287,8 @@ rst_prolog = """
     :class: vale-ignore
 """
 
-#Configuration for Intersphinx projects
-
-intersphinx_mapping = {
-    "sphinx-stack-docs": ("https://documentation.ubuntu.com/sphinx-stack/latest/", None),
-}
+# Configuration for Intersphinx projects
+#
+# intersphinx_mapping = {
+#     "snap": ("https://snapcraft.io/docs/", None),
+# }
