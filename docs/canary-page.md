@@ -12,7 +12,7 @@ These are the default extensions bundled into `canonical_sphinx`.
 
 ### Furo theme
 
-(*N/A?*)
+(*N/A*)
 
 ### MyST parser
 
@@ -213,11 +213,21 @@ This card is inside a tab
 
 ## `sphinxcontrib.jquery`
 
-(*N/A?*)
+(*N/A? Maybe test this through another extension that depends on jquery?*)
 
 ## `sphinxext.opengraph`
 
-(*N/A?*)
+The HTML source for this page should include the following meta tags:
+
+```html
+<meta property="og:title" content="Test page for default extensions" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://canonical-sphinx-stack-testing.readthedocs-hosted.com/canary-page/" />
+<meta property="og:site_name" content="Project" />
+<meta property="og:description" content="This page contains basic example structures from every MyST and rST extension that is included in the Sphinx Stack by default. canonical_sphinx: These are the default extensions bundled into canoni..." />
+<meta property="og:image" content="https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg" />
+<meta property="og:image:alt" content="Project" />
+```
 
 ## `sphinx_config_options`
 
@@ -238,7 +248,7 @@ Config options can also be cross-referenced: {config:option}`cache.enabled`.
 
 ## `sphinx_contributor_listing`
 
-(*Troubleshooting: Configured conf.py and footer, but contributors are not displayed*)
+(*Needs troubleshooting: Configured conf.py and footer, but contributors are not displayed*)
 
 <!-- https://github.com/canonical/sphinx-contributor-listing -->
 
@@ -248,13 +258,11 @@ Config options can also be cross-referenced: {config:option}`cache.enabled`.
 
 ## `sphinx_llm.txt`
 
-<!-- N/A -->
+(*Find markdown artifacts?*)
 
 ## `sphinx_related_links`
 
 See "Related link" on the right side of the page, below the contents.
-
-<!-- Test Discourse functionality too? -->
 
 ## `sphinx_roles`
 
@@ -327,4 +335,4 @@ It should go to `https://documentation.ubuntu.com/sphinx-stack/latest/how-to/opt
 
 ## `sphinx_sitemap`
 
-(*N/A?*)
+Appending `/sitemap.xml` to the base URL of this documentation should display an XML file listing all pages.
