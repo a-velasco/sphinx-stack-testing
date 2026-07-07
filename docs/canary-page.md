@@ -24,9 +24,9 @@ These are the default extensions bundled into `canonical_sphinx`.
 
 ## `notfound.extension`
 
-(*N/A?*)
+Try to access this page, but introduce a typo in the URL.
 
-<!-- https://sphinx-notfound-page.readthedocs.io/en/latest/how-it-works.html -->
+The page should render a "Page not found" message with the same CSS styling as the rest of the documentation, maintaining the left-side navigation and upper menu.
 
 ## `sphinx_design`
 
