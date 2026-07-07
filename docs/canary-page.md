@@ -40,126 +40,245 @@ The following grid has an outer outline and three grid items:
 :outline:
 
 ```{grid-item}
-Grid item 1
+MyST grid item 1
 ```
 ```{grid-item}
-Grid item 2
+MyST grid item 2
 ```
 ```{grid-item}
-Grid item 3
+MyST grid item 3
 ```
 ````
+
+```{eval-rst}
+.. grid::
+    :outline:
+
+    .. grid-item::
+        reST grid item 1
+
+    .. grid-item::
+        reST grid item 2
+
+    .. grid-item::
+        reST grid item 3
+```
 
 The following grid is composed of cards:
 
 ````{grid}
 ```{grid-item-card}  Title 1
-Grid item card 1
+MyST grid item card 1
 ```
 ```{grid-item-card}  Title 2
-Grid item card 2
+MyST grid item card 2
 ```
 ```{grid-item-card}  Title 3
-Grid item card 3
+MyST grid item card 3
 ```
 ````
 
+```{eval-rst}
+.. grid::
+
+    .. grid-item-card::  Title 1
+
+        reST grid item card 1
+
+    .. grid-item-card::  Title 2
+
+        reST grid item card 2
+
+    .. grid-item-card::  Title 3
+
+        reST grid item card 3
+```
+
 ### Cards
 
-```{card} Card title
+```{card} MyST card title
 Card content
+```
+
+```{eval-rst}
+.. card:: reST card title
+
+    Card content
 ```
 
 The following card had header and footer text:
 
-```{card} Card title
-Header text
+```{card} MyST card title
+Header
 ^^^
 Card content
 +++
-Footer text
+Footer
+```
+
+```{eval-rst}
+.. card:: reST card title
+
+    Header
+    ^^^
+    Card content
+    +++
+    Footer
 ```
 
 ```{card} Click me
 :link: https://documentation.ubuntu.com/sphinx-stack/latest/
 
-This card links to `https://documentation.ubuntu.com/sphinx-stack/latest/`
+This MyST card links to `https://documentation.ubuntu.com/sphinx-stack/latest/`
+```
+
+```{eval-rst}
+.. card:: Click me
+    :link: https://documentation.ubuntu.com/sphinx-stack/latest/
+
+    This reST card links to ``https://documentation.ubuntu.com/sphinx-stack/latest/``
 ```
 
 ### Dropdowns
 
 The following dropdown is set to open by default.
 
-```{dropdown} Dropdown title
+```{dropdown} MyST dropdown title
 :open:
 
 Dropdown content
 ```
 
+```{eval-rst}
+.. dropdown:: reST dropdown title
+    :open:
+
+    Dropdown content
+```
+
 The following dropdown is closed by default, has a grey title card, and a wrench icon.
 
-```{dropdown} Dropdown title
+```{dropdown} MyST dropdown title
 :icon: tools
 :color: secondary
 
 Dropdown content
 ```
 
+```{eval-rst}
+.. dropdown:: reST dropdown title
+    :icon: tools
+    :color: secondary
+
+    Dropdown content
+```
+
 ### Tabs
 
-The following tab set synchronizes with the next tab set:
+The following MyST tab sets synchronize with each other:
 
 ````{tab-set}
-```{tab-item} Label 1
-:sync: label1
+```{tab-item} MyST label 1
+:sync: myst-label-1
 
-Content 1
+MyST tab content 1
 ```
-```{tab-item} Label 2
-:sync: label2
+```{tab-item} MyST label 2
+:sync:  myst-label-2
 
-Content 2
+MyST tab content 2
 ```
 ````
 
-The following tab set synchronizes with the previous, and nests other elements inside:
-
 `````{tab-set}
-````{tab-item} Label 1
-:sync: label1
+````{tab-item} MyST label 1
+:sync:  myst-label-1
 
-This tab includes a code block:
+This MyST tab includes a code block:
 ```{code-block} python
 print("hello")
 ```
 ````
-````{tab-item} Label 2
-:sync: label2
+````{tab-item} MyST label 2
+:sync:  myst-label-2
 
 ```{card}
-This card is inside a tab
+This MyST card is inside a MyST tab.
 ```
 ````
 `````
 
+```{eval-rst}
+The following reST tab sets synchronize with each other:
+
+.. tab-set::
+
+    .. tab-item:: reST label 1
+        :sync: rest-label-1
+
+        reST tab content 1
+
+    .. tab-item:: reST label 2
+        :sync: rest-label-2
+
+        reST tab content 2
+
+.. tab-set::
+
+    .. tab-item:: reST label 1
+        :sync: rest-label-1
+
+        This reST tab includes a code block:
+
+        .. code-block:: python
+
+            print("hello")
+
+    .. tab-item:: reST label 2
+        :sync: rest-label-2
+
+        .. card::
+            This reST card is inside a reST tab.
+```
+
 ### Badges, Buttons and Icons
 
-Plain inline badges:
-{bdg-info}`info`, {bdg-info-line}`info-line`
+Plain inline MyST badges: {bdg-info}`info`, {bdg-info-line}`info-line`
+```{eval-rst}
+Plain inline reST badges: :bdg-info:`info`, :bdg-info-line:`info-line`
+```
 
-Clickable inline badges:
-{bdg-link-info}`https://example.com`, {bdg-link-info-line}`https://example.com`
+---
 
-Clickable button:
+Clickable inline MyST badges: {bdg-link-info}`https://example.com`, {bdg-link-info-line}`https://example.com`
+```{eval-rst}
+Clickable inline reST badges: :bdg-link-info:`https://example.com`, :bdg-link-info-line:`https://example.com`
+```
+
+---
+
+Clickable MyST button:
+
 ```{button-link} https://example.com
 :color: info
 ```
+```{eval-rst}
+Clickable reST button:
 
-Inline octicons: {octicon}`arrow-right`, {octicon}`check-circle`, {octicon}`gear`, {octicon}`x-circle`
+.. button-link:: https://example.com
+    :color: info
+```
+
+---
+
+Inline MyST octicons: {octicon}`arrow-right`, {octicon}`check-circle`, {octicon}`gear`, {octicon}`x-circle`
+```{eval-rst}
+Inline reST octicons: :octicon:`arrow-right`, :octicon:`check-circle`, :octicon:`gear`, :octicon:`x-circle`
+```
 
 ### Additional
 
-Article info directive to display a block of information about an article:
+MyST article info directive to display a block of information about an article:
 
 ```{article-info}
 :avatar-link: https://executablebooks.org/
@@ -168,6 +287,19 @@ Article info directive to display a block of information about an article:
 :date: Jul 24, 2021
 :read-time: 5 min read
 :class-container: sd-p-2 sd-outline-muted
+```
+
+reST article info directive to display a block of information about an article:
+
+```{eval-rst}
+
+.. article-info::
+    :avatar-link: https://executablebooks.org/
+    :avatar-outline: muted
+    :author: Executable Books
+    :date: Jul 24, 2021
+    :read-time: 5 min read
+    :class-container: sd-p-2 sd-outline-muted
 ```
 
 ## `sphinx_rerediraffe`
@@ -180,38 +312,64 @@ Appending `/test-reredirects` to the base URL of these docs should redirect to `
 
 ## `sphinx_tabs.tabs`
 
-The following tab set synchronizes with the next tab set:
+The following MyST tab sets synchronize with each other:
 
 ````{tabs}
-```{group-tab} Label 1
-Content 1
+```{group-tab} MyST label 1
+MyST tab content 1
 ```
-```{group-tab} Label 2
-Content 2
+```{group-tab} MyST label 2
+MyST tab content 2
 ```
 ````
 
-The following tab set synchronizes with the previous, and nests other elements inside:
-
 `````{tabs}
-````{group-tab} Label 1
+````{group-tab} MyST label 1
 
-This tab includes a code block:
+This MyST tab includes a code block:
 ```{code-block} python
 print("hello")
 ```
 ````
-````{group-tab} Label 2
+````{group-tab} MyST label 2
 
 ```{card}
-This card is inside a tab
+This MyST card is inside a MyST tab.
 ```
 ````
 `````
 
+```{eval-rst}
+The following reST tab sets synchronize with each other:
+
+.. tabs::
+    .. group-tab:: reST label 1
+
+        reST tab content 1
+
+    .. group-tab:: reST label 2
+
+        reST tab content 2
+
+.. tabs::
+    .. group-tab:: reST label 1
+
+        This reST tab includes a code block:
+
+        .. code-block:: python
+
+            print("hello")
+
+    .. group-tab:: reST label 2
+
+        .. card::
+
+            This reST card is inside a reST tab.
+```
+
 ## `sphinxcontrib.jquery`
 
-(*N/A? Maybe test this through another extension that depends on jquery?*)
+N/A
 
 ## `sphinxext.opengraph`
 
@@ -229,9 +387,9 @@ The HTML source for this page should include the following meta tags:
 
 ## `sphinx_config_options`
 
-Example config option structure:
+Example config option structure in MyST:
 
-```{config:option} cache.enabled
+```{config:option} cache.enabled.myst
 :shortdesc: Enable or disable caching
 :type: boolean
 :default: false
@@ -242,13 +400,27 @@ Example config option structure:
 Controls whether the application uses caching to improve performance.
 ```
 
-Config options can also be cross-referenced: {config:option}`cache.enabled`.
+Config options can also be cross-referenced: {config:option}`cache.enabled.myst`.
+
+Example config option structure in reST:
+
+```{eval-rst}
+.. config:option:: cache.enabled.rest
+    :shortdesc: Enable or disable caching
+    :type: boolean
+    :default: false
+    :scope: server
+    :liveupdate: true
+    :condition: Only available with premium license
+
+    Controls whether the application uses caching to improve performance.
+
+Config options can also be cross-referenced: :config:option:`cache.enabled.rest`.
+```
 
 ## `sphinx_contributor_listing`
 
-(*Needs troubleshooting: Configured conf.py and footer, but contributors are not displayed*)
-
-<!-- https://github.com/canonical/sphinx-contributor-listing -->
+Contributor list should be displayed in the footer of the page.
 
 ## `sphinx_filtered_toctree`
 
@@ -256,7 +428,7 @@ Config options can also be cross-referenced: {config:option}`cache.enabled`.
 
 ## `sphinx_llm.txt`
 
-(*Find markdown artifacts?*)
+N/A
 
 ## `sphinx_related_links`
 
@@ -264,12 +436,25 @@ See "Related link" on the right side of the page, below the contents.
 
 ## `sphinx_roles`
 
-This is a {literalref}`literal reference <https://example.com>`.
+This is a {literalref}`literal reference in MyST <https://example.com>`.
 
-The words "{spellexception}`Lorem ipsum`" should be excluded from the spell checker.
+```{eval-rst}
+This is a :literalref:`literal reference in reST <https://example.com>`.
+```
 
-The line of text below should not be visible:
+The words "{spellexception}`Lorem ipsum`" should be excluded from the spell checker (MyST directive).
+
+```{eval-rst}
+The words ":spellexception:`Lorem ipsum`" should be excluded from the spell checker (reST directive).
+```
+
+The line of text below should not be visible (MyST directive):
 {none}`If you can see this text, you might have an issue with the sphinx_roles extension.`
+
+```{eval-rst}
+The line of text below should not be visible (reST directive):
+:none:`If you can see this text, you might have an issue with the sphinx_roles extension.`
+```
 
 ## `sphinx_terminal`
 
@@ -283,25 +468,57 @@ The input command `echo 'hello'` can be copied with the copy button on the top r
 :host: pc
 :dir: ~/path
 
-echo 'hello'
+echo 'hello MyST'
 
-hello
+hello MyST
 ```
 
-The terminal below shows only the output `hello`:
+<br>
+
+```{eval-rst}
+.. terminal::
+    :copy:
+    :user: user
+    :host: pc
+    :dir: ~/path
+
+    echo 'hello reST'
+
+    hello reST
+```
+
+The terminal below shows only the output:
 
 ```{terminal}
 :output-only:
 
-hello
+hello MyST
+```
+
+<br>
+
+```{eval-rst}
+.. terminal::
+    :output-only:
+
+    hello reST
 ```
 
 ## `sphinx_ubuntu_images`
 
-Below is an auto-generated list of all Ubuntu images for Resolute Raccoon (26.04):
+Below is an auto-generated list of all Ubuntu images for Resolute Raccoon.
+
+MyST directive output:
 
 ```{ubuntu-images}
 :releases: resolute-
+```
+
+reST directive output:
+
+```{eval-rst}
+.. ubuntu-images::
+    :releases: resolute-
 ```
 
 ## `sphinx_youtube_links`
@@ -309,27 +526,41 @@ Below is an auto-generated list of all Ubuntu images for Resolute Raccoon (26.04
 ```{youtube} https://www.youtube.com/watch?v=dQw4w9WgXcQ
 ```
 
-There should be a "Watch on YouTube" button with an orange play icon to the right of this text.
+There should be a "Watch on YouTube" button with an orange play icon to the right of this paragraph. This first one is generated with MyST.
 
-All text in this section is written below the `youtube` directive, and should therefore render to the left of the button, wrapping around it.
+All text in this section is written below the <code>```{youtube}</code> MyST directive, and should therefore render to the left of the button, wrapping around it.
+
+After the button, the rest of the text will go back to taking up the full horizontal length of the section.
+
+```{eval-rst}
+.. youtube:: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+```
+
+There should be another "Watch on YouTube" button with an orange play icon to the right of this paragraph. This second one was generated with reST.
+
+All text in this section is written below the `.. youtube::` reST directive, and should therefore render to the left of the button, wrapping around it.
 
 After the button, the rest of the text will go back to taking up the full horizontal length of the section.
 
 ## `sphinxcontrib.cairosvgconverter`
 
-(*N/A?*)
+N/A
 
 ## `sphinx_last_updated_by_git`
 
-Check footer of the page for text that says "Last updated on" and a date.
+Check footer of the page for text that says "Last updated on", followed by a date.
 
 ## `sphinx.ext.intersphinx`
 
-Below is a link to the intersphinx guide in the official Sphinx Stack docs:
+Below are two identical references to the intersphinx guide in the official Sphinx Stack docs:
 
-{ref}`sphinx-stack-docs:how-to-link-docs-intersphinx`
+MyST reference: {ref}`sphinx-stack-docs:how-to-link-docs-intersphinx`
 
-It should go to `https://documentation.ubuntu.com/sphinx-stack/latest/how-to/optional-customisation/external-referencing-intersphinx/`
+```{eval-rst}
+reST reference :ref:`sphinx-stack-docs:how-to-link-docs-intersphinx`
+```
+
+Both should link to [documentation.ubuntu.com/sphinx-stack/latest/how-to/optional-customisation/external-referencing-intersphinx/](https://documentation.ubuntu.com/sphinx-stack/latest/how-to/optional-customisation/external-referencing-intersphinx/).
 
 ## `sphinx_sitemap`
 
