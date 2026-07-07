@@ -170,12 +170,10 @@ Article info directive to display a block of information about an article:
 :class-container: sd-p-2 sd-outline-muted
 ```
 
-(sphinx-rerediraffe)=
 ## `sphinx_rerediraffe`
 
 Appending `/test-rerediraffe` to the base URL of these docs should redirect to `/canary-page`.
 
-(sphinx-reredirects)=
 ## `sphinx_reredirects`
 
 Appending `/test-reredirects` to the base URL of these docs should redirect to `/canary-page`.
