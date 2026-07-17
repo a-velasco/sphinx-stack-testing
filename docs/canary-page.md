@@ -1,5 +1,6 @@
 ---
 relatedlinks: "[Related&#32link](https://example.com)"
+hide-toc: true
 ---
 
 # Test page for default extensions
@@ -12,25 +13,42 @@ These are the default extensions bundled into `canonical_sphinx`.
 
 ### Furo theme
 
-(*N/A*)
+This is tested by setting Furo's `hide-toc` feature to `true` in this page's metadata.
+
+**Expectation**: The right side of the page should **not** contain a table of contents.
+
+**Expectation**: The HTML of this page does **not** contain the following `<div>` classes:
+
+* `toc-title-container`
+* `toc-tree-container`
 
 ### MyST parser
 
-(*Use [Typography verification page](https://documentation.ubuntu.com/ulwazi/content/typography-verification/) from Ulwazi?*)
+This is tested with the `{sub-ref}` MyST directive to count words through `wordcount-words`.
+
+**Expectation**: There is a number in the sentence "This page has {sub-ref}`wordcount-words` words".
 
 ### linkify-it-py
 
-(*N/A?*)
+This is tested by writing a URL and checking that it turns into a link.
+
+**Expectation**: //localhost is a clickable link.
+
+**Expectation**: The HTML of this page contains
+
+```html
+<a class="reference external" href="//localhost">//localhost</a>
+```
 
 ## `notfound.extension`
 
-Try to access this page, but introduce a typo in the URL.
+This is tested by accessing a non-existent sub-page of this docset.
 
-The page should render a "Page not found" message with the same CSS styling as the rest of the documentation, maintaining the left-side navigation and upper menu.
+**Expectation**: https://documentation.ubuntu.com/sphinx-stack/a renders a "Page not found" message with the same CSS styling as the rest of the documentation, maintaining the left-side navigation and upper menu.
 
 ## `sphinx_design`
 
-Sample structures are based on [`sphinx-design` documentation examples](https://sphinx-design.readthedocs.io/en/latest/index.html).
+This is tested by rendering sample structures based on [`sphinx-design` documentation examples](https://sphinx-design.readthedocs.io/en/latest/index.html).
 
 ### Grids
 
@@ -304,11 +322,11 @@ reST article info directive to display a block of information about an article:
 
 ## `sphinx_rerediraffe`
 
-Appending `/test-rerediraffe` to the base URL of these docs should redirect to `/canary-page`.
+**Expectation**: https://documentation.ubuntu.com/sphinx-stack/test-rerediraffe redirects to `/canary-page`.
 
 ## `sphinx_reredirects`
 
-Appending `/test-reredirects` to the base URL of these docs should redirect to `/canary-page`.
+**Expectation**: https://documentation.ubuntu.com/sphinx-stack/test-reredirects redirects to `/canary-page`.
 
 ## `sphinx_tabs.tabs`
 
@@ -367,10 +385,6 @@ The following reST tab sets synchronize with each other:
             This reST card is inside a reST tab.
 ```
 
-## `sphinxcontrib.jquery`
-
-N/A
-
 ## `sphinxext.opengraph`
 
 The HTML source for this page should include the following meta tags:
@@ -420,39 +434,57 @@ Config options can also be cross-referenced: :config:option:`cache.enabled.rest`
 
 ## `sphinx_contributor_listing`
 
-Contributor list should be displayed in the footer of the page.
+**Expectation**: Contributor list should be displayed in the footer of the page.
+
+**Expectation**: The HTML of this page should contain
+
+```html
+<a class="display-contributors">
+```
 
 ## `sphinx_filtered_toctree`
 
-{ref}`hidden-page` is below this page, but excluded from the toctree.
+This is tested by creating the page {ref}`hidden-page` as a sibling of this current page, and hiding it from the TOC with `:exclude:`.
+
+**Expectation**: The left-side TOC should **not** visibly contain a page called {ref}`hidden-page`.
+
+**Expectation**: The HTML of this page should **not** contain
+
+```html
+<a class="reference internal" href="canary-page/">Canary page</a>
+```
 
 ## `sphinx_llm.txt`
 
-N/A
+This is tested by appending `llms-full.txt` to the site root.
+
+**Expectation**: https://canonical-sphinx-stack-testing.readthedocs-hosted.com/agentic-tests/llms-full.txt contains the documentation in raw markdown text.
 
 ## `sphinx_related_links`
 
-See "Related link" on the right side of the page, below the contents.
+This is tested by adding `relatedlinks` to this page's metadata.
+
+**Expectation**: "Related links" can be seen on the right side of this page.
 
 ## `sphinx_roles`
 
-This is a {literalref}`literal reference in MyST <https://example.com>`.
+**Expectation**: This is a {literalref}`literal reference in MyST <https://example.com>`.
 
 ```{eval-rst}
-This is a :literalref:`literal reference in reST <https://example.com>`.
+**Expectation**: This is a :literalref:`literal reference in reST <https://example.com>`.
 ```
 
-The words "{spellexception}`Lorem ipsum`" should be excluded from the spell checker (MyST directive).
+**Expectation**: The words "{spellexception}`Lorem ipsum`" should be excluded from the spell checker (MyST directive).
 
 ```{eval-rst}
-The words ":spellexception:`Lorem ipsum`" should be excluded from the spell checker (reST directive).
+**Expectation**: The words ":spellexception:`Lorem ipsum`" should be excluded from the spell checker (reST directive).
 ```
 
-The line of text below should not be visible (MyST directive):
+**Expectation**: The line of text below, starting with "If you can see this text...", should **not** be visible (MyST directive):
 {none}`If you can see this text, you might have an issue with the sphinx_roles extension.`
 
 ```{eval-rst}
-The line of text below should not be visible (reST directive):
+**Expectation**: The line of text below, starting with "If you can see this text...", should **not** be visible (reST directive):
 :none:`If you can see this text, you might have an issue with the sphinx_roles extension.`
 ```
 
@@ -542,10 +574,6 @@ All text in this section is written below the `.. youtube::` reST directive, and
 
 After the button, the rest of the text will go back to taking up the full horizontal length of the section.
 
-## `sphinxcontrib.cairosvgconverter`
-
-N/A
-
 ## `sphinx_last_updated_by_git`
 
 Check footer of the page for text that says "Last updated on", followed by a date.
@@ -564,4 +592,4 @@ Both should link to [documentation.ubuntu.com/sphinx-stack/latest/how-to/optiona
 
 ## `sphinx_sitemap`
 
-Appending `/sitemap.xml` to the base URL of this documentation should display an XML file listing all pages.
+**Expectation**: https://canonical-sphinx-stack-testing.readthedocs-hosted.com/agentic-tests/sitemap.xml contains an XML file listing all pages in this documentation set.
