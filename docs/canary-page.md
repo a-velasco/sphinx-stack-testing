@@ -1,5 +1,5 @@
 ---
-relatedlinks: "[Related&#32link](https://example.com)"
+relatedlinks: "[Example&#32link](https://example.com)"
 hide-toc: true
 ---
 
@@ -9,18 +9,22 @@ This page contains basic example structures from every MyST and rST extension th
 
 ## `canonical_sphinx`
 
-These are the default extensions bundled into `canonical_sphinx`.
+Below are the default extensions bundled into `canonical_sphinx`.
 
 ### Furo theme
 
-This is tested by setting Furo's `hide-toc` feature to `true` in this page's metadata.
+This is partially tested by setting Furo's `hide-toc` feature to `true` in this page's metadata.
 
 **Expectation**: The right side of the page should **not** contain a table of contents.
 
-**Expectation**: The HTML of this page does **not** contain the following `<div>` classes:
+**HTML check**: The HTML of this page does **not** contain the following `<div>` classes:
 
-* `toc-title-container`
-* `toc-tree-container`
+```html
+<div class="toc-title-container">
+    (...)
+<div class="toc-tree-container">
+    (...)
+```
 
 ### MyST parser
 
@@ -30,11 +34,11 @@ This is tested with the `{sub-ref}` MyST directive to count words through `wordc
 
 ### linkify-it-py
 
-This is tested by writing a URL and checking that it turns into a link.
+This is tested by writing a URL in plain text and checking that it turns into a link.
 
 **Expectation**: //localhost is a clickable link.
 
-**Expectation**: The HTML of this page contains
+**HTML check**:
 
 ```html
 <a class="reference external" href="//localhost">//localhost</a>
@@ -42,7 +46,7 @@ This is tested by writing a URL and checking that it turns into a link.
 
 ## `notfound.extension`
 
-This is tested by accessing a non-existent sub-page of this docset.
+This is tested by accessing a non-existent sub-page of this documentation set.
 
 **Expectation**: https://documentation.ubuntu.com/sphinx-stack/a renders a "Page not found" message with the same CSS styling as the rest of the documentation, maintaining the left-side navigation and upper menu.
 
@@ -52,7 +56,9 @@ This is tested by rendering sample structures based on [`sphinx-design` document
 
 ### Grids
 
-The following grid has an outer outline and three grid items:
+#### Basic grid
+
+**Expectation**: The following grids have an outer outline and three grid items.
 
 ````{grid}
 :outline:
@@ -82,7 +88,16 @@ MyST grid item 3
         reST grid item 3
 ```
 
-The following grid is composed of cards:
+**HTML check**:
+
+```html
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 sd-border-1 docutils">
+    (...)
+```
+
+#### Card grids
+
+**Expectation**: The following grids are composed of cards.
 
 ````{grid}
 ```{grid-item-card}  Title 1
@@ -112,7 +127,16 @@ MyST grid item card 3
         reST grid item card 3
 ```
 
+**HTML check**:
+
+```html
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+    (...)
+```
+
 ### Cards
+
+#### Basic card
 
 ```{card} MyST card title
 Card content
@@ -124,7 +148,16 @@ Card content
     Card content
 ```
 
-The following card had header and footer text:
+**HTML check**:
+
+```html
+<div class="sd-card sd-sphinx-override sd-mb-3 sd-shadow-sm docutils">
+    (...)
+```
+
+#### Card with header and footer
+
+**Expectation**: The following cards have header and footer text.
 
 ```{card} MyST card title
 Header
@@ -144,22 +177,43 @@ Footer
     Footer
 ```
 
-```{card} Click me
-:link: https://documentation.ubuntu.com/sphinx-stack/latest/
+**HTML check**:
 
-This MyST card links to `https://documentation.ubuntu.com/sphinx-stack/latest/`
+```html
+<div class="sd-card-header docutils">
+    (...)
+<div class="sd-card-footer docutils">
+```
+
+#### Clickable card
+
+**Expectation**: The following cards are clickable, and links to documentation.ubuntu.com/sphinx-stack:
+
+```{card} Click me
+:link: https://documentation.ubuntu.com/sphinx-stack/
+
+This MyST card links to `https://documentation.ubuntu.com/sphinx-stack/`
 ```
 
 ```{eval-rst}
 .. card:: Click me
-    :link: https://documentation.ubuntu.com/sphinx-stack/latest/
+    :link: https://documentation.ubuntu.com/sphinx-stack/
 
-    This reST card links to ``https://documentation.ubuntu.com/sphinx-stack/latest/``
+    This reST card links to ``https://documentation.ubuntu.com/sphinx-stack/``
 ```
 
+**HTML check**:
+
+```html
+<a class="sd-stretched-link sd-hide-link-text reference external" href="https://documentation.ubuntu.com/sphinx-stack/latest/">
+    <span>https://documentation.ubuntu.com/sphinx-stack/latest/</span>
+</a>
+```
 ### Dropdowns
 
-The following dropdown is set to open by default.
+#### Basic dropdown
+
+**Expectation**: The dropdowns are open by default.
 
 ```{dropdown} MyST dropdown title
 :open:
@@ -174,7 +228,16 @@ Dropdown content
     Dropdown content
 ```
 
-The following dropdown is closed by default, has a grey title card, and a wrench icon.
+**HTML check**:
+
+```html
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="">
+    (...)
+```
+
+#### Custom dropdown
+
+**Expectation**: The dropdowns are closed by default, have a grey title card, and a wrench icon.
 
 ```{dropdown} MyST dropdown title
 :icon: tools
@@ -191,9 +254,18 @@ Dropdown content
     Dropdown content
 ```
 
+**HTML check**:
+
+```html
+<summary class="sd-summary-title sd-card-header sd-bg-secondary sd-bg-text-secondary">
+    (...)
+    <span class="sd-summary-icon">
+    (...)
+```
+
 ### Tabs
 
-The following MyST tab sets synchronize with each other:
+**Expectation**: The following MyST tab sets synchronize with each other:
 
 ````{tab-set}
 ```{tab-item} MyST label 1
@@ -227,7 +299,7 @@ This MyST card is inside a MyST tab.
 `````
 
 ```{eval-rst}
-The following reST tab sets synchronize with each other:
+**Expectation**: The following reST tab sets synchronize with each other:
 
 .. tab-set::
 
@@ -261,60 +333,68 @@ The following reST tab sets synchronize with each other:
 
 ### Badges, Buttons and Icons
 
-Plain inline MyST badges: {bdg-info}`info`, {bdg-info-line}`info-line`
+#### Inline badges
+
+**Expectation**: Blue badge labelled "info" and white badge with a blue outline labelled "info-line" are visible.
+
+MyST badges: {bdg-info}`info`, {bdg-info-line}`info-line`
 ```{eval-rst}
-Plain inline reST badges: :bdg-info:`info`, :bdg-info-line:`info-line`
+reST badges: :bdg-info:`info`, :bdg-info-line:`info-line`
 ```
 
----
+#### Inline clickable badges
 
-Clickable inline MyST badges: {bdg-link-info}`https://example.com`, {bdg-link-info-line}`https://example.com`
+**Expectation**: Blue and white badge with a blue outline, both labelled "https://example.com, are visible and clickable.
+
+MyST badges: {bdg-link-info}`https://example.com`, {bdg-link-info-line}`https://example.com`
 ```{eval-rst}
-Clickable inline reST badges: :bdg-link-info:`https://example.com`, :bdg-link-info-line:`https://example.com`
+reST badges: :bdg-link-info:`https://example.com`, :bdg-link-info-line:`https://example.com`
 ```
 
----
+#### Clickable buttons
 
-Clickable MyST button:
+**Expectation**: The following buttons are labelled "https://example.com" and are clickable:
+
+MyST button:
 
 ```{button-link} https://example.com
 :color: info
 ```
 ```{eval-rst}
-Clickable reST button:
+reST button:
 
 .. button-link:: https://example.com
     :color: info
 ```
 
----
+#### Inline octicons
 
-Inline MyST octicons: {octicon}`arrow-right`, {octicon}`check-circle`, {octicon}`gear`, {octicon}`x-circle`
+**Expectation**: Inline icons of "octicon" style are visible. They are a right arrow, a circle containing a check mark, a gear, and a circle containing an x.
+
+MyST octicons: {octicon}`arrow-right`, {octicon}`check-circle`, {octicon}`gear`, {octicon}`x-circle`
 ```{eval-rst}
-Inline reST octicons: :octicon:`arrow-right`, :octicon:`check-circle`, :octicon:`gear`, :octicon:`x-circle`
+reST octicons: :octicon:`arrow-right`, :octicon:`check-circle`, :octicon:`gear`, :octicon:`x-circle`
 ```
 
 ### Additional
 
-MyST article info directive to display a block of information about an article:
+**Expectation**: A block of information about an article is displayed. It shows an avatar, author, date, and read duration:
 
 ```{article-info}
-:avatar-link: https://executablebooks.org/
+:avatar: https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg
 :avatar-outline: muted
-:author: Executable Books
+:author: MyST author
 :date: Jul 24, 2021
 :read-time: 5 min read
 :class-container: sd-p-2 sd-outline-muted
 ```
 
-reST article info directive to display a block of information about an article:
-
 ```{eval-rst}
 
 .. article-info::
-    :avatar-link: https://executablebooks.org/
+    :avatar: https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg
     :avatar-outline: muted
-    :author: Executable Books
+    :author: reST author
     :date: Jul 24, 2021
     :read-time: 5 min read
     :class-container: sd-p-2 sd-outline-muted
@@ -322,15 +402,27 @@ reST article info directive to display a block of information about an article:
 
 ## `sphinx_rerediraffe`
 
-**Expectation**: https://documentation.ubuntu.com/sphinx-stack/test-rerediraffe redirects to `/canary-page`.
+**Expectation**:
+
+[canonical-sphinx-stack-testing.readthedocs-hosted.com/agentic-tests/**test-rerediraffe**](https://canonical-sphinx-stack-testing.readthedocs-hosted.com/agentic-tests/test-rerediraffe)
+
+redirects to
+
+[canonical-sphinx-stack-testing.readthedocs-hosted.com/agentic-tests/**canary-page**](https://canonical-sphinx-stack-testing.readthedocs-hosted.com/agentic-tests/canary-page).
 
 ## `sphinx_reredirects`
 
-**Expectation**: https://documentation.ubuntu.com/sphinx-stack/test-reredirects redirects to `/canary-page`.
+**Expectation**:
+
+[canonical-sphinx-stack-testing.readthedocs-hosted.com/agentic-tests/**test-reredirects**](https://canonical-sphinx-stack-testing.readthedocs-hosted.com/agentic-tests/test-reredirects)
+
+redirects to
+
+[canonical-sphinx-stack-testing.readthedocs-hosted.com/agentic-tests/**canary-page**](https://canonical-sphinx-stack-testing.readthedocs-hosted.com/agentic-tests/canary-page).
 
 ## `sphinx_tabs.tabs`
 
-The following MyST tab sets synchronize with each other:
+**Expectation**: The following MyST tab sets synchronize with each other:
 
 ````{tabs}
 ```{group-tab} MyST label 1
@@ -358,7 +450,7 @@ This MyST card is inside a MyST tab.
 `````
 
 ```{eval-rst}
-The following reST tab sets synchronize with each other:
+**Expectation**: The following reST tab sets synchronize with each other:
 
 .. tabs::
     .. group-tab:: reST label 1
@@ -387,7 +479,7 @@ The following reST tab sets synchronize with each other:
 
 ## `sphinxext.opengraph`
 
-The HTML source for this page should include the following meta tags:
+**HTML check**: The HTML source of this page should include the following meta tags:
 
 ```html
 <meta property="og:title" content="Test page for default extensions" />
@@ -401,10 +493,10 @@ The HTML source for this page should include the following meta tags:
 
 ## `sphinx_config_options`
 
-Example config option structure in MyST:
+**Expectation**: Collapsed config option blocks can be expanded to reveal the following parameters: key, type, default, live update, condition, and scope.
 
 ```{config:option} cache.enabled.myst
-:shortdesc: Enable or disable caching
+:shortdesc: Enable or disable caching (MyST)
 :type: boolean
 :default: false
 :scope: server
@@ -414,13 +506,11 @@ Example config option structure in MyST:
 Controls whether the application uses caching to improve performance.
 ```
 
-Config options can also be cross-referenced: {config:option}`cache.enabled.myst`.
-
-Example config option structure in reST:
+**Expectation**: {config:option}`cache.enabled.myst` should link to the MyST config block.
 
 ```{eval-rst}
 .. config:option:: cache.enabled.rest
-    :shortdesc: Enable or disable caching
+    :shortdesc: Enable or disable caching (reST)
     :type: boolean
     :default: false
     :scope: server
@@ -429,14 +519,14 @@ Example config option structure in reST:
 
     Controls whether the application uses caching to improve performance.
 
-Config options can also be cross-referenced: :config:option:`cache.enabled.rest`.
+**Expectation**: :config:option:`cache.enabled.rest` should link to the reST config block.
 ```
 
 ## `sphinx_contributor_listing`
 
-**Expectation**: Contributor list should be displayed in the footer of the page.
+**Expectation**: The footer of this page should contain clickable text starting with "Thanks to". Clicking it should display a pop-up list of contributors.
 
-**Expectation**: The HTML of this page should contain
+**HTML check**:
 
 ```html
 <a class="display-contributors">
@@ -448,10 +538,10 @@ This is tested by creating the page {ref}`hidden-page` as a sibling of this curr
 
 **Expectation**: The left-side TOC should **not** visibly contain a page called {ref}`hidden-page`.
 
-**Expectation**: The HTML of this page should **not** contain
+**HTML check**: The HTML of this page should **not** contain
 
 ```html
-<a class="reference internal" href="canary-page/">Canary page</a>
+<a class="reference internal" href="hidden-page/">Hidden page</a>
 ```
 
 ## `sphinx_llm.txt`
@@ -462,35 +552,40 @@ This is tested by appending `llms-full.txt` to the site root.
 
 ## `sphinx_related_links`
 
-This is tested by adding `relatedlinks` to this page's metadata.
+This is tested by adding `relatedlinks` to this page's metadata with an example link.
 
-**Expectation**: "Related links" can be seen on the right side of this page.
+**Expectation**: A "Related links" list can be seen on the right side of this page and contains an example link.
 
 ## `sphinx_roles`
 
-**Expectation**: This is a {literalref}`literal reference in MyST <https://example.com>`.
+**Expectation**: The following literal references are links to example.com.
+
+This is a {literalref}`literal reference in MyST <https://example.com>`.
 
 ```{eval-rst}
-**Expectation**: This is a :literalref:`literal reference in reST <https://example.com>`.
+This is a :literalref:`literal reference in reST <https://example.com>`.
 ```
 
-**Expectation**: The words "{spellexception}`Lorem ipsum`" should be excluded from the spell checker (MyST directive).
+**Expectation**:
+
+"{spellexception}`Lorem ipsum`" should be excluded from the spell checker (MyST directive).
 
 ```{eval-rst}
-**Expectation**: The words ":spellexception:`Lorem ipsum`" should be excluded from the spell checker (reST directive).
+":spellexception:`Lorem ipsum`" should be excluded from the spell checker (reST directive).
 ```
 
-**Expectation**: The line of text below, starting with "If you can see this text...", should **not** be visible (MyST directive):
-{none}`If you can see this text, you might have an issue with the sphinx_roles extension.`
+**Expectation**:
+There should be no inline text following "directive:"
+
+Phrase hidden by MyST directive: {none}`If you can see this text, you might have an issue with the sphinx_roles extension.`
 
 ```{eval-rst}
-**Expectation**: The line of text below, starting with "If you can see this text...", should **not** be visible (reST directive):
-:none:`If you can see this text, you might have an issue with the sphinx_roles extension.`
+Phrase hidden by reST directive: :none:`If you can see this text, you might have an issue with the sphinx_roles extension.`
 ```
 
 ## `sphinx_terminal`
 
-`user@pc` runs the command `echo 'hello'` in `~/path`. The output is `hello`.
+**Expectation**: Dark terminals showing `user@pc` running the command `echo 'hello'` in `~/path`. The output is `hello`.
 
 The input command `echo 'hello'` can be copied with the copy button on the top right of the terminal:
 
@@ -519,7 +614,7 @@ hello MyST
     hello reST
 ```
 
-The terminal below shows only the output:
+**Expectation**: The terminals below only show the output:
 
 ```{terminal}
 :output-only:
@@ -538,7 +633,7 @@ hello MyST
 
 ## `sphinx_ubuntu_images`
 
-Below is an auto-generated list of all Ubuntu images for Resolute Raccoon.
+**Expectation**: Lists of images for Ubuntu 26.04 LTS (Resolute Raccoon).
 
 MyST directive output:
 
@@ -558,37 +653,41 @@ reST directive output:
 ```{youtube} https://www.youtube.com/watch?v=dQw4w9WgXcQ
 ```
 
-There should be a "Watch on YouTube" button with an orange play icon to the right of this paragraph. This first one is generated with MyST.
+**Expectation**: There should be a "Watch on YouTube" button with an orange play icon to the right of this paragraph. This one is generated with MyST.
 
-All text in this section is written below the <code>```{youtube}</code> MyST directive, and should therefore render to the left of the button, wrapping around it.
+This text is written below the <code>```{youtube}</code> MyST directive. Therefore it should render to the left of the button and wrap around it.
 
-After the button, the rest of the text will go back to taking up the full horizontal length of the section.
+Text below the button should expand back into taking up the full horizontal length of the section.
 
 ```{eval-rst}
 .. youtube:: https://www.youtube.com/watch?v=dQw4w9WgXcQ
 ```
 
-There should be another "Watch on YouTube" button with an orange play icon to the right of this paragraph. This second one was generated with reST.
+**Expectation**: There should be a second "Watch on YouTube" button with an orange play icon to the right of this paragraph. This one is generated with reST.
 
-All text in this section is written below the `.. youtube::` reST directive, and should therefore render to the left of the button, wrapping around it.
+This text is written below the `.. youtube::` reST directive. Therefore it should render to the left of the button and wrap around it.
 
-After the button, the rest of the text will go back to taking up the full horizontal length of the section.
+Text below the button should expand back into taking up the full horizontal length of the section.
 
 ## `sphinx_last_updated_by_git`
 
-Check footer of the page for text that says "Last updated on", followed by a date.
+**Expectation**: The page footer should contain text that says "Last updated on", followed by a date.
+
+**HTML check**:
+
+```html
+<a class="display-contributors">
+```
 
 ## `sphinx.ext.intersphinx`
 
-Below are two identical references to the intersphinx guide in the official Sphinx Stack docs:
+**Expectation**: Both intersphinx references below should link to [documentation.ubuntu.com/sphinx-stack/latest/how-to/optional-customisation/external-referencing-intersphinx/](https://documentation.ubuntu.com/sphinx-stack/latest/how-to/optional-customisation/external-referencing-intersphinx/).
 
 MyST reference: {ref}`sphinx-stack-docs:how-to-link-docs-intersphinx`
 
 ```{eval-rst}
 reST reference :ref:`sphinx-stack-docs:how-to-link-docs-intersphinx`
 ```
-
-Both should link to [documentation.ubuntu.com/sphinx-stack/latest/how-to/optional-customisation/external-referencing-intersphinx/](https://documentation.ubuntu.com/sphinx-stack/latest/how-to/optional-customisation/external-referencing-intersphinx/).
 
 ## `sphinx_sitemap`
 

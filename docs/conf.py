@@ -36,6 +36,7 @@ html_title = project + " documentation"
 # Documentation website URL
 ogp_site_url = os.environ.get("READTHEDOCS_CANONICAL_URL", "/")
 
+
 # Preview name of the documentation website
 # TODO: To use a different name for the project in previews, update the next line.
 ogp_site_name = project
